@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resources - SafeReady</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .resource-card {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+    }
+    .resource-icon {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+    .resource-category {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      background-color: var(--border-color);
+      border-radius: 4px;
+      font-size: 0.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .resource-content {
+      flex-grow: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="index.html">🛡️ SafeReady</a>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="disasters.html">Disasters</a>
+      <a href="resources.html" class="active">Resources</a>
+      <button id="themeToggle" class="theme-toggle">🌙</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h2 class="text-center">Downloadable Safety Guides</h2>
+    <p class="text-center mb-2">Print these resources and keep them in your emergency kit.</p>
+
+    <div id="loader" class="text-center">Loading resources...</div>
+    <div id="resourcesGrid" class="resource-grid"></div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/resources.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - SafeReady</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .auth-container {
+      max-width: 400px;
+      margin: 4rem auto;
+    }
+    .auth-title { text-align: center; margin-bottom: 2rem; }
+    .auth-link { text-align: center; margin-top: 1.5rem; }
+    .error-message { color: #dc3545; text-align: center; margin-bottom: 1rem; display: none; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="index.html">🛡️ SafeReady</a>
+    </div>
+    <div class="nav-links">
+      <button id="themeToggle" class="theme-toggle">🌙</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card auth-container">
+      <h2 class="auth-title">Login</h2>
+      <div id="errorMsg" class="error-message"></div>
+      
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%">Login</button>
+      </form>
+      
+      <div class="auth-link">
+        Don't have an account? <a href="register.html">Register here</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

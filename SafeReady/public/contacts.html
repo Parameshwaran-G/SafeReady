@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Contacts - SafeReady</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .contact-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .contact-info h4 { margin-bottom: 0.2rem; color: var(--primary); }
+    .contact-info p { margin-bottom: 0; color: #666; font-size: 0.9rem; }
+    .contact-actions button { margin-left: 0.5rem; }
+    .add-contact-form {
+      background-color: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-color);
+      margin-bottom: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="index.html">🛡️ SafeReady</a>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <button id="themeToggle" class="theme-toggle">🌙</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h2 class="text-center mb-1">Emergency Contacts</h2>
+    <p class="text-center mb-2">Store important numbers safely so you always have access.</p>
+
+    <div id="authWarning" class="error-message text-center mb-1" style="display: none; color: #856404; background-color: #fff3cd; padding: 10px; border-radius: 5px;">
+      You must be logged in to manage your contacts. <a href="login.html">Login here</a>
+    </div>
+
+    <div id="appContainer" style="display: none; max-width: 600px; margin: 0 auto;">
+      <div class="add-contact-form">
+        <h3 class="mb-1">Add New Contact</h3>
+        <form id="contactForm">
+          <input type="hidden" id="editId">
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" id="name" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" id="phone" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Relationship (Optional)</label>
+            <input type="text" id="relationship" class="form-control">
+          </div>
+          <button type="submit" class="btn btn-primary" id="submitBtn">Save Contact</button>
+          <button type="button" class="btn btn-outline hidden" id="cancelBtn">Cancel Edit</button>
+        </form>
+      </div>
+
+      <div id="loader" class="text-center">Loading contacts...</div>
+      <div id="contactsList"></div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/contacts.js"></script>
+</body>
+</html>

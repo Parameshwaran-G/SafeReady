@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preparedness Quiz - SafeReady</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .quiz-container {
+      max-width: 800px;
+      margin: 2rem auto;
+    }
+    .question-box {
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 2rem;
+    }
+    .options-group {
+      margin-top: 1rem;
+    }
+    .option-label {
+      display: block;
+      padding: 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .option-label:hover {
+      background-color: rgba(0,86,179,0.05);
+      border-color: var(--primary);
+    }
+    input[type="radio"] {
+      margin-right: 1rem;
+      accent-color: var(--primary);
+    }
+    .result-box {
+      text-align: center;
+      padding: 2rem;
+      background-color: var(--secondary);
+      color: white;
+      border-radius: var(--radius);
+      display: none;
+      margin-top: 2rem;
+    }
+    .explanation {
+      margin-top: 1rem;
+      padding: 1rem;
+      background-color: var(--bg-color);
+      border-left: 4px solid var(--primary);
+      border-radius: 4px;
+      display: none;
+    }
+    .correct-ans { background-color: rgba(40,167,69,0.2) !important; border-color: var(--secondary) !important; }
+    .wrong-ans { background-color: rgba(220,53,69,0.2) !important; border-color: #dc3545 !important; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="index.html">🛡️ SafeReady</a>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="quiz.html" class="active">Quiz</a>
+      <button id="themeToggle" class="theme-toggle">🌙</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card quiz-container">
+      <h2 class="text-center">Disaster Preparedness Quiz</h2>
+      <p class="text-center mb-2">Test your knowledge. Login to save your score.</p>
+      
+      <div id="authWarning" class="error-message text-center mb-1" style="display: none; color: #856404; background-color: #fff3cd; padding: 10px; border-radius: 5px;">
+        You are not logged in. Your score will not be saved! <a href="login.html">Login here</a>
+      </div>
+
+      <div id="loader" class="text-center">Loading quiz...</div>
+      
+      <form id="quizForm" style="display: none;">
+        <div id="questionsContainer"></div>
+        <button type="submit" class="btn btn-primary mt-2" style="width: 100%; font-size: 1.2rem;">Submit Quiz</button>
+      </form>
+
+      <div id="resultBox" class="result-box">
+        <h3>Quiz Completed!</h3>
+        <h1 id="scoreDisplay">0 / 0</h1>
+        <p>Review the explanations below to learn more.</p>
+        <button onclick="location.reload()" class="btn btn-outline" style="border-color: white; color: white; margin-top: 1rem;">Retake Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

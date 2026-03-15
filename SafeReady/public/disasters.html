@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disaster Education - SafeReady</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .disaster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .disaster-card {
+      display: flex;
+      flex-direction: column;
+    }
+    .disaster-card h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+    .disaster-icon {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .disaster-content {
+      flex-grow: 1;
+    }
+    .section-title {
+      font-weight: 600;
+      margin-top: 1rem;
+      color: var(--text-color);
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .info-list {
+      list-style-type: disc;
+      margin-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .search-bar {
+      margin-top: 2rem;
+      max-width: 500px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="index.html">🛡️ SafeReady</a>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="disasters.html" class="active">Disasters</a>
+      <a href="kit.html">Emergency Kit</a>
+      <button id="themeToggle" class="theme-toggle">🌙</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 class="text-center">Disaster Education Guides</h1>
+    <p class="text-center mt-1">Learn about different natural disasters, their warning signs, and how to stay safe.</p>
+
+    <div class="search-bar form-group" style="margin-left: auto; margin-right: auto;">
+      <input type="text" id="searchInput" class="form-control" placeholder="Search for a disaster... e.g. Earthquake">
+    </div>
+
+    <div id="loader" class="text-center mt-3">Loading disaster guides...</div>
+    <div id="errorMsg" class="error-message text-center mt-2" style="display: none; color: #dc3545;"></div>
+    
+    <div class="disaster-grid" id="disasterGrid">
+      <!-- Disaster cards will be rendered here -->
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/disasters.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeReady - Disaster Preparedness</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Home specific styles */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      padding: 4rem 2rem;
+      text-align: center;
+      border-radius: var(--radius);
+      margin-top: 2rem;
+    }
+    .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+    .hero p { font-size: 1.2rem; margin-bottom: 2rem; }
+    
+    .quick-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    
+    .feature-card {
+      text-align: center;
+      padding: 2rem;
+    }
+    .feature-card h3 { color: var(--primary); margin-bottom: 1rem; }
+    .feature-icon { font-size: 3rem; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="index.html">🛡️ SafeReady</a>
+    </div>
+    <div class="nav-links">
+      <a href="disasters.html">Disasters</a>
+      <a href="kit.html">Emergency Kit</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="resources.html">Resources</a>
+      <button id="themeToggle" class="theme-toggle">🌙</button>
+    </div>
+    
+    <!-- Auth controls -->
+    <div id="authLinks" class="nav-auth">
+      <a href="login.html" class="btn btn-outline">Login</a>
+      <a href="register.html" class="btn btn-primary">Register</a>
+    </div>
+    <div id="userLinks" class="nav-auth hidden">
+      <span>Welcome, <span id="userNameDisplay"></span>!</span>
+      <a href="contacts.html" class="btn btn-outline">Contacts</a>
+      <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <section class="hero">
+      <h1>Be Prepared. Stay Safe.</h1>
+      <p>Your comprehensive guide to natural disaster preparation, survival, and recovery.</p>
+      <a href="disasters.html" class="btn btn-secondary" style="font-size: 1.2rem; padding: 1rem 2rem;">Explore Disaster Guides</a>
+    </section>
+
+    <div class="quick-nav">
+      <div class="card feature-card">
+        <div class="feature-icon">🎒</div>
+        <h3>Emergency Kit</h3>
+        <p>Build your survival kit with our interactive checklist.</p>
+        <a href="kit.html" class="btn btn-outline mt-1">Checklist</a>
+      </div>
+      
+      <div class="card feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>Preparedness Quiz</h3>
+        <p>Test your knowledge and earn points.</p>
+        <a href="quiz.html" class="btn btn-outline mt-1">Take Quiz</a>
+      </div>
+
+      <div class="card feature-card">
+        <div class="feature-icon">📞</div>
+        <h3>Emergency Contacts</h3>
+        <p>Store and manage important contacts securely.</p>
+        <a href="contacts.html" class="btn btn-outline mt-1">Manage Contacts</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/theme.js"></script>
+</body>
+</html>

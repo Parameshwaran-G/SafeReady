@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Kit - SafeReady</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .checklist-container {
+      max-width: 600px;
+      margin: 2rem auto;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      padding: 1rem;
+      border-bottom: 1px solid var(--border-color);
+      transition: var(--transition);
+    }
+    .check-item:last-child {
+      border-bottom: none;
+    }
+    .check-item:hover {
+      background-color: rgba(0,0,0,0.02);
+    }
+    .check-item label {
+      margin-left: 1rem;
+      flex-grow: 1;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: var(--transition);
+    }
+    .check-item input[type="checkbox"] {
+      width: 1.2rem;
+      height: 1.2rem;
+      cursor: pointer;
+      accent-color: var(--secondary);
+    }
+    .check-item.completed label {
+      text-decoration: line-through;
+      color: #888;
+    }
+    .progress-container {
+      margin-bottom: 2rem;
+      background-color: var(--border-color);
+      border-radius: var(--radius);
+      height: 20px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      background-color: var(--secondary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="index.html">🛡️ SafeReady</a>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="disasters.html">Disasters</a>
+      <a href="kit.html" class="active">Emergency Kit</a>
+      <button id="themeToggle" class="theme-toggle">🌙</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="checklist-container card">
+      <h2 class="text-center mb-1">Emergency Kit Checklist</h2>
+      <p class="text-center mb-2">Build your family's 72-hour survival kit.</p>
+      
+      <div class="progress-info mb-1" style="display: flex; justify-content: space-between;">
+        <span>Progress</span>
+        <span id="progressText">0%</span>
+      </div>
+      <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div id="checklist">
+        <!-- Checklist items rendered by JS -->
+      </div>
+      
+      <div class="text-center mt-2">
+        <button id="resetBtn" class="btn btn-outline">Reset Checklist</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/kit.js"></script>
+</body>
+</html>
